@@ -8,6 +8,11 @@
 
 ---
 
+## [1.0.93] - (배포일)
+* add: 멀티버스 지원을 위한 SDK 변경
+
+---
+
 ## [1.0.92] - 2026-10-08
 * add: 장바구니 담기(AC)·제거(DC) 행동 수집 API 추가 (`setAddToCart`, `setDeleteFromCart`, [행동 수집 상세](../detail/android-sdk-actions.md#setaddtocartactivity-goodslist-screenid))
 

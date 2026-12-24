@@ -52,7 +52,7 @@ Native:
 ```ruby
 pod 'FirebaseCore'
 pod 'FirebaseMessaging'
-pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
 ```
 
 React-Native 참고:
@@ -61,7 +61,7 @@ React-Native 참고:
 pod 'GoogleUtilities', :modular_headers => true
 pod 'FirebaseCore', :modular_headers => true
 pod 'FirebaseMessaging', :modular_headers => true
-pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
 ```
 
 !!! warning "CocoaPods Trunk 읽기 전용 전환 안내"
@@ -75,7 +75,7 @@ pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.gi
     pod 'GroobeeKit'
 
     # 변경 후 (git 태그)
-    pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+    pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
     ```
 
     - 새 버전으로 올릴 때는 `:tag` 값을 바꾼 뒤 `pod update GroobeeKit`(또는 `pod install`)을 실행합니다. 태그는 `v` 없이 숫자만 씁니다.
