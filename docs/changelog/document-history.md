@@ -11,6 +11,7 @@
 - [Android SDK 변경 로그](./sdk-android-changelog.md)에 1.0.93 버전 변경 내역 추가 (멀티버스 지원을 위한 SDK 변경)
 - [iOS SDK 변경 로그](./sdk-ios-changelog.md)에 1.1.16 버전 변경 내역 추가 (멀티버스 지원을 위한 SDK 변경)
 - [iOS SDK 설치 가이드](../installation/installation-ios-sdk.md#sdk-install)·[iOS Flutter SDK 설치 가이드](../installation/installation-ios-flutter-sdk.md)의 `GroobeeKit` 태그 예시 갱신 — 1.1.15 → 1.1.16
+- [Android SDK 변경 로그](./sdk-android-changelog.md)의 현재 권장 버전(Stable) 갱신 — Android 1.0.89 → 1.0.93
 - [iOS SDK 변경 로그](./sdk-ios-changelog.md)의 현재 권장 버전(Stable) 갱신 — iOS 1.1.15 → 1.1.16
 - 현재 최신 SDK 버전 갱신 — Android 1.0.92 → 1.0.93, iOS 1.1.15 → 1.1.16
 
