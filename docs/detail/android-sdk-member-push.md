@@ -17,7 +17,8 @@ Flutter 브리지 구현은 [Flutter Android SDK MethodChannel 연동](./android
 6. [여러 기기 간 푸시 동의 동기화](#sync-member-agreed)
 7. [푸시 수신 동의 설정](#push-agreement)
 8. [푸시 동의 상태 조회](#push-agreement-lookup)
-9. [함께 보면 좋은 문서](#related-docs)
+9. [받은 푸시 저장·조회](#push-history)
+10. [함께 보면 좋은 문서](#related-docs)
 
 ---
 
@@ -161,6 +162,113 @@ Flutter 앱은 Dart에서 FCM 토큰을 생성한 뒤 Android 브리지에 전�
 
 Flutter 앱에서는 Android에서 응답을 JSON 문자열로 직렬화해 Dart로 넘기는 방식이 일반적입니다.  
 구현 예시는 [Flutter Android SDK MethodChannel 연동](./android-flutter-method-channel.md)을 참고하세요.
+
+<a id="push-history"></a>
+## 받은 푸시 저장·조회
+
+Groobee에서 보낸 푸시를 기기에 저장하고, 앱에서 목록으로 조회할 수 있습니다. 알림함 화면을 만들 때 사용합니다.  
+이 기능은 **배포 예정** 버전의 SDK부터 제공됩니다.
+
+- 기본값은 꺼짐입니다. SDK 설정에서 켠 앱만 저장합니다.
+- 목록은 기기에만 저장하며, 조회할 때 서버를 호출하지 않습니다.
+- 최대 100건을 저장하고, 넘으면 오래된 것부터 삭제합니다.
+- 보관 기간은 받은 시각 기준이며 기본 7일입니다. 1~90일로 설정할 수 있고, 범위를 벗어난 값은 1 또는 90으로 맞춥니다.
+
+### 기능 켜기
+
+`Groobee.configure()`에 넘기는 `GroobeeConfig.Builder`에 설정합니다.
+
+Kotlin:
+
+```kotlin
+val groobeeConfig = GroobeeConfig.Builder()
+    .setApiKey("발급받은_서비스키")
+    .setPushNotiHistoryEnabled(true)
+    .setPushNotiHistoryTerm(30)   // 보관 일수
+    // 그 밖의 기존 설정
+
+Groobee.configure(this, groobeeConfig.build())
+```
+
+Java:
+
+```java
+GroobeeConfig.Builder groobeeConfig = new GroobeeConfig.Builder()
+        .setApiKey("발급받은_서비스키")
+        .setPushNotiHistoryEnabled(true)
+        .setPushNotiHistoryTerm(30);   // 보관 일수
+        // 그 밖의 기존 설정
+
+Groobee.configure(this, groobeeConfig.build());
+```
+
+### 조회와 삭제
+
+| 메소드 | 설명 |
+| --- | --- |
+| `getPushNotiHistory()` | 지금 로그인한 회원이 받은 푸시만 반환합니다. 로그아웃 상태면 회원 ID 없이 받은 푸시만 반환합니다. |
+| `getPushNotiHistory(includeAllMembers)` | `true`면 이 기기에서 받은 전체를 반환합니다. `false`면 `getPushNotiHistory()`와 같습니다. |
+| `clearPushNotiHistory()` | 회원과 관계없이 저장된 목록 전체를 삭제합니다. |
+
+목록은 최근에 받은 것부터 정렬됩니다.
+
+Kotlin:
+
+```kotlin
+// 지금 회원이 받은 푸시
+val myPushes: List<PushNotiHistoryItem> = Groobee.getInstance().getPushNotiHistory()
+
+// 전체를 조회한 뒤 앱에서 회원 ID로 고르기 (지정한 회원 + 로그아웃 상태에서 받은 푸시)
+val selected = Groobee.getInstance().getPushNotiHistory(true)
+    .filter { it.memberId == "MB0000012345" || it.memberId.isEmpty() }
+
+// 전체 삭제
+Groobee.getInstance().clearPushNotiHistory()
+```
+
+Java:
+
+```java
+// 지금 회원이 받은 푸시
+List<PushNotiHistoryItem> myPushes = Groobee.getInstance().getPushNotiHistory();
+
+// 전체를 조회한 뒤 앱에서 회원 ID로 고르기 (지정한 회원 + 로그아웃 상태에서 받은 푸시)
+List<PushNotiHistoryItem> selected = new ArrayList<>();
+for (PushNotiHistoryItem item : Groobee.getInstance().getPushNotiHistory(true)) {
+    if ("MB0000012345".equals(item.getMemberId()) || item.getMemberId().isEmpty()) {
+        selected.add(item);
+    }
+}
+
+// 전체 삭제
+Groobee.getInstance().clearPushNotiHistory();
+```
+
+### `PushNotiHistoryItem` 항목
+
+| 항목 | 자료형 | 설명 |
+| --- | --- | --- |
+| `title` | `String` | 푸시 제목 |
+| `body` | `String` | 푸시 본문 |
+| `imageUrl` | `String` | 이미지 URL |
+| `deepLink` | `String` | 딥링크 |
+| `urlLink` | `String` | 웹 링크 |
+| `campaignKey` | `String` | 캠페인 키 |
+| `sendDtm` | `String` | 발송 시각. 푸시에 담겨 온 문자열 그대로입니다. |
+| `receivedDtm` | `long` | 기기에서 받은 시각. 기기 시계 기준 Unix 밀리초입니다. |
+| `memberId` | `String` | 푸시를 받을 때 SDK에 설정되어 있던 회원 ID. 로그아웃 상태에서 받았으면 빈 문자열입니다. |
+
+Java에서는 `getTitle()`, `getReceivedDtm()`과 같은 getter로 읽습니다. 값이 없는 문자열 항목은 빈 문자열입니다.
+
+### 유의 사항
+
+- 새 SDK를 적용하고 기능을 켠 뒤에 받은 푸시부터 저장합니다. 그 전에 받은 푸시는 조회할 수 없습니다.
+- 회원별로 조회하려면 로그인·로그아웃 때 `setServiceLogin()`·`setServiceLogout()`를 호출해 회원 ID를 SDK에 전달해야 합니다. SDK 설정(`configure`) 이후에 호출하세요.
+- 기능을 끄면 SDK를 설정하는 시점에 저장된 목록을 삭제합니다.
+- 서비스 키를 바꾸면 목록이 삭제되고, 로그인을 다시 전달할 때까지 새로 받는 푸시의 `memberId`가 비어 있습니다.
+- 앱을 삭제하면 목록도 삭제됩니다.
+- 기기와 앱 상태에 따라 SDK에 전달되지 않는 푸시는 목록에 남지 않습니다. 모든 발송 건이 저장된다고 가정하지 마세요.
+- FCM 서비스를 별도 프로세스(`android:process`)로 실행하는 구성은 지원하지 않습니다.
 
 <a id="related-docs"></a>
 ## 함께 보면 좋은 문서

@@ -55,6 +55,15 @@
 | Push 동의 상태 조회 (동기) | `getPushAgreed(MEMBER_ID)` | ✅ 지원 | 인증 전 호출 시 null 반환 가능 |
 | Push 동의 상태 조회 (비동기/콜백) | `getPushAgreed(MEMBER_ID, ResultAgreeds)` | ✅ 지원 | 콜백 Listener로 결과 전달 |
 
+### 받은 푸시 저장·조회
+
+| 기능 | 메소드 | 최신 상태 | 비고 |
+|---|---|---|---|
+| 저장 켜기 | `setPushNotiHistoryEnabled` | ✅ 지원 | 배포 예정. 선택. 기본값 꺼짐 |
+| 보관 일수 | `setPushNotiHistoryTerm` | ✅ 지원 | 배포 예정. 선택. 기본값 7일, 1~90일 |
+| 목록 조회 | `getPushNotiHistory()`, `getPushNotiHistory(includeAllMembers)` | ✅ 지원 | 배포 예정. [사용 방법](../detail/android-sdk-member-push.md#push-history) |
+| 목록 삭제 | `clearPushNotiHistory` | ✅ 지원 | 배포 예정. 전체 삭제 |
+
 ### 행동 이력 수집
 
 | 기능 | 메소드 | 최신 상태 | 비고 |

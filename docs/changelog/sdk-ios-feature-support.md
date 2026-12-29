@@ -62,6 +62,15 @@
 | Push 동의 상태 조회 (동기) | `getPushAgreed(memberId:)` | ✅ 지원 | 인증 전 호출 시 null 반환 가능 |
 | Push 동의 상태 조회 (비동기/콜백) | `getPushAgreed(memberId:responseAgreeds:)` | ✅ 지원 | `ResponseAgreeds` 콜백으로 결과 전달 |
 
+### 받은 푸시 저장·조회
+
+| 기능 | 메소드 | 최신 상태 | 비고 |
+|---|---|---|---|
+| 저장 켜기 | `setPushNotiHistoryEnabled` | ✅ 지원 | 배포 예정. 선택. 기본값 꺼짐 |
+| 보관 일수 | `setPushNotiHistoryTerm` | ✅ 지원 | 배포 예정. 선택. 기본값 7일, 1~90일 |
+| 목록 조회 | `getPushNotiHistory()`, `getPushNotiHistory(_:)` | ✅ 지원 | 배포 예정. [사용 방법](../detail/ios-sdk-member-push.md#push-history) |
+| 목록 삭제 | `clearPushNotiHistory` | ✅ 지원 | 배포 예정. 전체 삭제 |
+
 ### 페이지별 설정 (화면/행동 이벤트)
 
 | 기능 | 메소드 | 최신 상태 | 비고 |

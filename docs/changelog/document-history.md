@@ -5,6 +5,14 @@
 
 ---
 
+## 2026-12-29
+작성자: 김훈기
+
+- [Android SDK 회원 정보 및 푸시 상태 연동](../detail/android-sdk-member-push.md#push-history)·[iOS SDK 회원 정보 및 푸시 상태 연동](../detail/ios-sdk-member-push.md#push-history)에 받은 푸시 저장·조회 추가 (SDK 배포 예정)
+- [Android SDK 기능 지원 범위](./sdk-android-feature-support.md)·[iOS SDK 기능 지원 범위](./sdk-ios-feature-support.md)에 받은 푸시 저장·조회 추가
+
+---
+
 ## 2026-10-26
 작성자: 김훈기
 
