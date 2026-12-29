@@ -63,7 +63,7 @@ dependencies:
 Flutter iOS 앱 프로젝트 폴더(`ios/`)에 생성되어 있는 `Podfile`에 아래와 같이 `GroobeeKit`을 추가합니다.
 
 ```ruby
-pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
 ```
 
 !!! warning "CocoaPods Trunk 읽기 전용 전환 안내"
@@ -517,12 +517,12 @@ Flutter iOS 프로젝트에서 Notification Service Extension 또는 Notificatio
 ```ruby
 target 'Service' do
   use_frameworks!
-  pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+  pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
 end
 
 target 'Content' do
   use_frameworks!
-  pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.15'
+  pod 'GroobeeKit', :git => 'https://github.com/groobee/groobee-ios-sdk-release.git', :tag => '1.1.16'
 end
 ```
 
