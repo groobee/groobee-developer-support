@@ -5,7 +5,7 @@
 
 ---
 
-## (배포일)
+## 2026-12-30
 작성자: 김훈기
 
 - [Android SDK 변경 로그](./sdk-android-changelog.md)에 1.0.93 버전 변경 내역 추가 (멀티버스 지원을 위한 SDK 변경)
@@ -14,7 +14,7 @@
 - [Android SDK 변경 로그](./sdk-android-changelog.md)의 현재 권장 버전(Stable) 갱신 — Android 1.0.89 → 1.0.93
 - [iOS SDK 변경 로그](./sdk-ios-changelog.md)의 현재 권장 버전(Stable) 갱신 — iOS 1.1.15 → 1.1.16
 - 현재 최신 SDK 버전 갱신 — Android 1.0.92 → 1.0.93, iOS 1.1.15 → 1.1.16
-- [Android SDK 회원 정보 및 푸시 상태 연동](../detail/android-sdk-member-push.md#push-history)·[iOS SDK 회원 정보 및 푸시 상태 연동](../detail/ios-sdk-member-push.md#push-history)에 받은 푸시 저장·조회 추가 (SDK 배포 예정)
+- [Android SDK 회원 정보 및 푸시 상태 연동](../detail/android-sdk-member-push.md#push-history)·[iOS SDK 회원 정보 및 푸시 상태 연동](../detail/ios-sdk-member-push.md#push-history)에 받은 푸시 저장·조회 추가 (Android SDK 1.0.93 이상, iOS SDK 1.1.16 이상)
 - [Android SDK 기능 지원 범위](./sdk-android-feature-support.md)·[iOS SDK 기능 지원 범위](./sdk-ios-feature-support.md)에 받은 푸시 저장·조회 추가
 
 ---

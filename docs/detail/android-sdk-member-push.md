@@ -167,7 +167,7 @@ Flutter 앱에서는 Android에서 응답을 JSON 문자열로 직렬화해 Dart
 ## 받은 푸시 저장·조회
 
 Groobee에서 보낸 푸시를 기기에 저장하고, 앱에서 목록으로 조회할 수 있습니다. 알림함 화면을 만들 때 사용합니다.  
-이 기능은 **배포 예정** 버전의 SDK부터 제공됩니다.  
+이 기능은 SDK **1.0.93** 이상에서 제공됩니다.  
 Flutter MethodChannel 예시에는 이 기능이 포함되어 있지 않습니다. Flutter 앱에서 사용하려면 네이티브 브리지를 직접 추가해야 합니다.
 
 - 기본값은 꺼짐입니다. SDK 설정에서 켠 앱만 저장합니다.
@@ -211,7 +211,8 @@ Groobee.configure(this, groobeeConfig.build());
 | `getPushNotiHistory(includeAllMembers)` | `true`면 이 기기에서 받은 전체를 반환합니다. `false`면 `getPushNotiHistory()`와 같습니다. |
 | `clearPushNotiHistory()` | 회원과 관계없이 저장된 목록 전체를 삭제합니다. |
 
-목록은 최근에 받은 것부터 정렬됩니다.
+목록은 최근에 받은 것부터 정렬됩니다.  
+조회와 삭제는 기기에 저장된 파일을 읽고 쓰므로 메인 스레드가 아닌 곳에서 호출하는 것을 권장합니다.
 
 Kotlin:
 

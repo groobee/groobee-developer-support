@@ -66,10 +66,10 @@
 
 | 기능 | 메소드 | 최신 상태 | 비고 |
 |---|---|---|---|
-| 저장 켜기 | `setPushNotiHistoryEnabled` | ✅ 지원 | 배포 예정. 선택. 기본값 꺼짐 |
-| 보관 일수 | `setPushNotiHistoryTerm` | ✅ 지원 | 배포 예정. 선택. 기본값 7일, 1~90일 |
-| 목록 조회 | `getPushNotiHistory()`, `getPushNotiHistory(_:)` | ✅ 지원 | 배포 예정. [사용 방법](../detail/ios-sdk-member-push.md#push-history) |
-| 목록 삭제 | `clearPushNotiHistory` | ✅ 지원 | 배포 예정. 전체 삭제 |
+| 저장 켜기 | `setPushNotiHistoryEnabled` | ✅ 지원 | 1.1.16 이상. 선택. 기본값 꺼짐 |
+| 보관 일수 | `setPushNotiHistoryTerm` | ✅ 지원 | 1.1.16 이상. 선택. 기본값 7일, 1~90일 |
+| 목록 조회 | `getPushNotiHistory()`, `getPushNotiHistory(_:)` | ✅ 지원 | 1.1.16 이상. [사용 방법](../detail/ios-sdk-member-push.md#push-history) |
+| 목록 삭제 | `clearPushNotiHistory` | ✅ 지원 | 1.1.16 이상. 전체 삭제 |
 
 ### 페이지별 설정 (화면/행동 이벤트)
 

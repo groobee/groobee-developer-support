@@ -8,8 +8,9 @@
 
 ---
 
-## [1.1.16] - (배포일)
+## [1.1.16] - 2026-12-30
 * add: 멀티버스 지원을 위한 SDK 변경
+* add: 받은 푸시 저장·조회 추가 — 기본 꺼짐 (`setPushNotiHistoryEnabled`, `setPushNotiHistoryTerm`, `getPushNotiHistory`, `clearPushNotiHistory`, [사용 방법](../detail/ios-sdk-member-push.md#push-history))
 
 ---
 
